@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="피보나치 카메라">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#1a1c25"/><stop offset="1" stop-color="#0a0b0f"/>
+</linearGradient>
+<radialGradient id="glow" cx="0.42" cy="0.42" r="0.5">
+<stop offset="0" stop-color="#f4c97b" stop-opacity="0.22"/>
+<stop offset="1" stop-color="#f4c97b" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="512" height="512" rx="112.64" fill="url(#bg)"/>
+<rect width="512" height="512" rx="112.64" fill="url(#glow)"/>
+<path d="M 471.0 123.1 A 265.8 265.8 0 0 1 205.2 388.9 A 164.3 164.3 0 0 1 41.0 224.6 A 101.5 101.5 0 0 1 142.5 123.1 A 62.7 62.7 0 0 1 205.2 185.8 A 38.8 38.8 0 0 1 166.5 224.6 A 24.0 24.0 0 0 1 142.5 200.7 A 14.8 14.8 0 0 1 157.3 185.8 A 9.2 9.2 0 0 1 166.5 195.0 A 5.7 5.7 0 0 1 160.8 200.7 A 3.5 3.5 0 0 1 157.3 197.2 A 2.2 2.2 0 0 1 159.5 195.0 A 1.3 1.3 0 0 1 160.8 196.3" fill="none" stroke="#f4c97b" stroke-width="15.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="160.0" cy="196.3" r="11.3" fill="#ffe6b8"/>
+</svg>
