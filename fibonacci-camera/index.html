@@ -483,7 +483,7 @@
   var frameW = 360, frameH = 480;
   var rec = null, recChunks = [], recStart = 0, recTimer = null, recMime = '';
   var lastThumbUrl = null, lastMediaUrl = null, lastMediaType = '';
-  var toastTimer = null, hintShown = false;
+  var toastTimer = null, hintShown = false, zoomHintShown = false;
   var levelStream = null, levelSamples = 0, lastRoll = 0;
 
   /* ================= settings ================= */
@@ -1008,10 +1008,17 @@
     var prev = pointers.get(e.pointerId);
     if (Math.hypot(e.clientX - prev.x, e.clientY - prev.y) > 6) moved = true;
     pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
-    if (pointers.size === 2 && zoomCaps && pinchBase > 0){
-      var p = Array.from(pointers.values());
-      var dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-      if (dist > 0) applyZoom(pinchStart * (dist / pinchBase));
+    if (pointers.size === 2 && pinchBase > 0){
+      if (!zoomCaps){
+        if (!zoomHintShown){
+          zoomHintShown = true;
+          toast('이 기기의 브라우저는 디지털 줌을 지원하지 않아요', 2600);
+        }
+      } else {
+        var p = Array.from(pointers.values());
+        var dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        if (dist > 0) applyZoom(pinchStart * (dist / pinchBase));
+      }
     }
   });
 
